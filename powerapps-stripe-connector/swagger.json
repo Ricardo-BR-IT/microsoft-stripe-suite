@@ -1,0 +1,58 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Stripe Power Platform Connector (Multi-Tenant)",
+    "description": "Create Stripe Payment Links, manage Customers, and check Subscriptions from Power Apps & Power Automate.",
+    "version": "1.1.0"
+  },
+  "host": "api.stripe.com",
+  "basePath": "/v1",
+  "schemes": ["https"],
+  "consumes": ["application/x-www-form-urlencoded"],
+  "produces": ["application/json"],
+  "paths": {
+    "/payment_links": {
+      "post": {
+        "summary": "Create Payment Link",
+        "operationId": "CreatePaymentLink",
+        "parameters": [
+          { "name": "line_items[0][price]", "in": "formData", "required": true, "type": "string" },
+          { "name": "line_items[0][quantity]", "in": "formData", "required": true, "type": "integer", "default": 1 }
+        ],
+        "responses": { "200": { "description": "Payment Link created" } }
+      }
+    },
+    "/customers": {
+      "post": {
+        "summary": "Create Customer",
+        "operationId": "CreateCustomer",
+        "parameters": [
+          { "name": "email", "in": "formData", "required": true, "type": "string" },
+          { "name": "name", "in": "formData", "required": false, "type": "string" }
+        ],
+        "responses": { "200": { "description": "Customer created" } }
+      }
+    },
+    "/subscriptions/{subscription_id}": {
+      "get": {
+        "summary": "Get Subscription Status",
+        "operationId": "GetSubscription",
+        "parameters": [
+          { "name": "subscription_id", "in": "path", "required": true, "type": "string" }
+        ],
+        "responses": { "200": { "description": "Subscription details" } }
+      }
+    }
+  },
+  "securityDefinitions": {
+    "oauth2_auth": {
+      "type": "oauth2",
+      "flow": "accessCode",
+      "authorizationUrl": "https://connect.stripe.com/oauth/authorize",
+      "tokenUrl": "https://connect.stripe.com/oauth/token",
+      "scopes": {
+        "read_write": "Read and write access to Stripe account"
+      }
+    }
+  }
+}

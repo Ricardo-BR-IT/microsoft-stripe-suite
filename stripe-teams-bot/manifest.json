@@ -1,0 +1,35 @@
+{
+  "$schema": "https://developer.microsoft.com/en-us/json-schemas/teams/v1.17/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.17",
+  "version": "1.0.0",
+  "id": "00000000-0000-0000-0000-000000000001",
+  "developer": {
+    "name": "Ricardo-BR-IT",
+    "websiteUrl": "https://github.com/Ricardo-BR-IT",
+    "privacyUrl": "https://github.com/Ricardo-BR-IT/privacy",
+    "termsOfUseUrl": "https://github.com/Ricardo-BR-IT/terms"
+  },
+  "name": {
+    "short": "Stripe Pay Bot",
+    "full": "Stripe Pay & Recurring Billing for Microsoft Teams"
+  },
+  "description": {
+    "short": "Create Stripe Payment Links and manage subscriptions inside Teams.",
+    "full": "Generate secure Stripe Checkout links, check subscription status, and receive real-time payment notifications directly in Microsoft Teams."
+  },
+  "icons": {
+    "outline": "outline.png",
+    "color": "color.png"
+  },
+  "accentColor": "#635BFF",
+  "bots": [
+    {
+      "botId": "00000000-0000-0000-0000-000000000002",
+      "scopes": ["personal", "team", "groupChat"],
+      "supportsFiles": false,
+      "isNotificationOnly": false
+    }
+  ],
+  "permissions": ["identity", "messageTeamMembers"],
+  "validDomains": ["*.azurewebsites.net", "checkout.stripe.com"]
+}

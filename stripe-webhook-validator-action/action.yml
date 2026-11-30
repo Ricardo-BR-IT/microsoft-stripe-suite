@@ -1,0 +1,16 @@
+name: 'Stripe Webhook Validator'
+description: 'Validates Stripe webhook signatures and tests Azure Function endpoints in CI/CD.'
+author: 'Ricardo-BR-IT'
+inputs:
+  endpoint_url:
+    description: 'Target Azure Function or API Management webhook URL'
+    required: true
+  webhook_secret:
+    description: 'Stripe webhook signing secret (whsec_...)'
+    required: true
+outputs:
+  status_code:
+    description: 'HTTP status code returned by the webhook endpoint'
+runs:
+  using: 'node20'
+  main: 'index.js'
